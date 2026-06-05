@@ -17,7 +17,7 @@ layout: default
   
   <div class="content-box">
     <h2>Blog</h2>
-    <p>In my blog, I will share insights on <strong>Cyber Threat Intelligence, Security Automation, Risk Mitigation</strong>, and <strong>emerging cybersecurity trends</strong>. Additionally, I have documented my journey through my <strong>MSc in Cyber Security Engineering</strong>, discussing the key modules I studied, my master's thesis, and the valuable lessons I learned throughout the program. I am writing about how I am running a comlicated HomeLab as well. Stay tuned for in-depth articles and technical explorations!</p>
+    <p>In my blog, I will share insights on <strong>Cyber Threat Intelligence, Security Automation, Risk Mitigation</strong>, and <strong>emerging cybersecurity trends</strong>. Additionally, I have documented my journey through my <strong>MSc in Cyber Security Engineering</strong>, discussing the key modules I studied, my master's thesis, and the valuable lessons I learned throughout the program. I am writing about how I am running a complicated HomeLab as well. Stay tuned for in-depth articles and technical explorations!</p>
     <p><a href="./blog">Read My Blog</a></p>
   </div>
 
