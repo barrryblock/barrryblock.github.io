@@ -5,17 +5,17 @@ categories: [security, research, pqc, iomt]
 tags: [post-quantum, ble, iot, cryptography, kerberos, acm-ccs]
 ---
 
-*Part 1 of a 3-part series breaking down the engineering behind my paper, **PQ-LiteKEM**, presented at CPSIoTSec '26 (co-located with ACM CCS in The Hague).*
+*Part 1 of a 3-part series breaking down the engineering behind my paper, **PQ-LiteKEM**, presented at CPSIoTSec '26.*
 
 ---
 
-It has been a long time since my last blog post. Last time I was here, I was over-engineering my homelab and fleeing NGINX for Traefik. Since then, I’ve been deep in research mode—trying to answer a deceptively simple question:
+It has been a long time since my last blog post. Last time I was here, I was over-engineering my homelab, So it's been a while. Since then, I’ve been deep in research mode, trying to answer a simple question:
 
-**How do you protect a tiny, battery-powered medical wearable against next-generation attacks… without murdering its battery?**
+**How do you protect a tiny, medical wearable against next-generation attacks… without draining its battery?**
 
-When I started working on this problem earlier this year, the security community largely treated Post-Quantum Cryptography (PQC) migration as a steady, multi-year marathon with a comfortable **2030** finish line. Over the past two weeks, that timeline was effectively blown apart.
+When I started working on this problem earlier this year, the security community largely treated Post-Quantum Cryptography (PQC) migration as a steady, multi-year marathon with a comfortable **2030** finish line. Over the past two weeks, that timeline has been effectively blown apart.
 
-## Wait—Why Do Quantum Computers (and AI) Care About My Heart Rate?
+## Wait, Why Do Quantum Computers (and AI) Care About My Heart Rate?
 
 Let's clear up the biggest myth first. Whenever I tell people I work on PQC for medical wearables (smartwatches, ECG patches, SpO₂ monitors), the first reaction is usually:
 
@@ -23,39 +23,43 @@ Let's clear up the biggest myth first. Whenever I tell people I work on PQC for 
 
 Fair question. And if we were only talking about a single heartbeat reading, they’d be right.
 
-First, there is **Harvest Now, Decrypt Later (HNDL)**. Today, almost every wireless medical wearable talks to a nearby phone or edge gateway over Bluetooth Low Energy (BLE) using classical elliptic-curve cryptography (ECDH). An attacker doesn't need a quantum computer today—they just need a cheap radio receiver to quietly record and archive that encrypted traffic. Once a Cryptographically Relevant Quantum Computer (CRQC) arrives running Shor's algorithm, they can retroactively crack those old handshakes and decrypt the archived data.
+First, there is **Harvest Now, Decrypt Later (HNDL)**. Today, almost every wireless medical wearable talks to a nearby phone or edge gateway over Bluetooth Low Energy (BLE) using classical elliptic-curve cryptography (ECDH). An attacker doesn't need a quantum computer today, they just need a cheap radio receiver to quietly record and archive that encrypted traffic. Once a Cryptographically Relevant Quantum Computer (CRQC) arrives running Shor's algorithm, they can retroactively crack those old handshakes and decrypt the archived data.
 
-Second, **we may not even get to wait for a full-scale quantum computer.** Just two weeks ago, on 2 December 2026, the [NSA, CISA, and ONCD issued an urgent advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) revealing that US frontier AI models have demonstrated mathematical breakthroughs affecting some cryptography currently in use—calling for an *immediate* push toward NIST post-quantum standards rather than waiting around for 2030. On the very same day, [nine major tech and AI companies—including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle—released a joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) backing that warning and urging organisations to accelerate their PQC transition as soon as possible. (Coming right after Anthropic's late-November lattice research papers and the UK NCSC's response, the message across industry and government is loud and clear: stop treating classical crypto as safe for the rest of the decade.)
+> **Quick pointer::: What even is Shor's algorithm?**
+> Most of today's internet encryption (RSA, Diffie-Hellman, and the elliptic-curve maths inside Bluetooth) relies on one-way puzzles that are easy to scramble and brutally slow to reverse, like multiplying two gigantic prime numbers together (instant) versus figuring out which two primes produced that giant number.
+> In 1994, mathematician Peter Shor showed that a quantum computer doesn't have to brute-force those puzzles one guess at a time. Instead, it uses quantum interference to spot a **hidden repeating rhythm (period)** buried inside the maths, collapsing a "heat-death-of-the-universe" calculation down to hours or minutes. The catch? Shor's algorithm specifically wrecks classical public-key maths (RSA and elliptic curves), it *doesn't* break symmetric encryption like AES-256 or newer lattice-based maths like ML-KEM, because they don't have that neat repeating pattern to exploit.
 
-And here is why "expired" medical data doesn't actually expire: **a stream of ordinary readings over months or years turns into a permanent medical profile.** Long-term ECG trends, sleep patterns, or mental-health monitoring (like tracking bipolar episodes) can reveal hidden chronic conditions long after the data was collected. Imagine an insurer or data broker getting hold of a multi-year health history harvested in 2027.
+Second, **we may not even get to wait for a full-scale quantum computer.** Just two weeks ago, on 2 December 2026, the [NSA, CISA, and ONCD issued an urgent advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) revealing that US frontier AI models have demonstrated mathematical breakthroughs affecting some cryptography currently in use, calling for an *immediate* push toward NIST post-quantum standards rather than waiting around for 2030. On the very same day, [nine major tech and AI companies—including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle—released a joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) backing that warning and urging organisations to accelerate their PQC transition as soon as possible. (Coming right after Anthropic's late-November lattice research papers and the UK NCSC's response, the message across industry and government is loud and clear: stop treating classical crypto as safe for the rest of the decade.)
+
+And here is why "expired" medical data doesn't actually expire: **a stream of ordinary readings over months or years turns into a permanent medical profile.** Long-term ECG trends, sleep patterns, or mental-health monitoring (like tracking bipolar episodes) can reveal hidden chronic conditions long after the data was collected. Imagine an insurer or data broker getting hold of a multi-year health history harvested in 2027. They could essentially deny millions of customers or patients insurance just based on their older health records(which could not be relevant anymore).
 
 Even before this month's wake-up call, the regulatory clock was already ticking:
 - **NIST** finalised its first Post-Quantum Cryptography standards in August 2024 (**ML-KEM**, **ML-DSA**, **SLH-DSA**).
 - The **EU Cyber Resilience Act (CRA)** kicks into full enforcement in **2027**, requiring connected devices (including medical IoT) to ship secure-by-default with authenticated onboarding.
 - **US Executive Order 14412** (June 2026) and **EU/UK roadmaps** had targeted **2030–2031** for high-priority key establishment—deadlines that suddenly look like the absolute *latest* backstop rather than an early target.
 
-The catch? All those shiny new NIST post-quantum algorithms were designed and benchmarked on laptops and servers—not on a coin-cell-powered sensor strapped to a patient's wrist.
+The catch? All those shiny new NIST post-quantum algorithms were designed and benchmarked on laptops and servers and not on a coin-cell-powered sensor strapped to a patient's wrist.
 
-## Meet the Underdog: The Perception Layer
+## The Perception Layer
 
 In a medical IoT (IoMT) setup, your data travels from a **Tier-1 sensor** (a wearable watch or skin patch) → an **Edge Gateway** (a smartphone or Raspberry Pi) → the **Cloud**.
 
 The Edge Gateway and the Cloud have plenty of power, RAM, and CPU. The Tier-1 sensor does not. It runs on a tiny microcontroller, a small battery, and a noisy, low-power wireless link (usually BLE) that loses packets whenever your arm moves behind your torso (*body shadowing*).
 
-So when I started this project—back when 2030 still felt comfortably far away—I didn't immediately jump to inventing a brand-new protocol. Like any lazy—sorry, *pragmatic*—engineer, I asked: **"Can't we just reuse something that already exists?"**
+So when I started this project, I didn't immediately jump to inventing a brand-new protocol. Like any lazy, sorry, *pragmatic* engineer, I asked: **"Can't we just reuse something that already exists?"**
 
-Here is the gauntlet of "obvious" possibilities we looked at—and why every single one of them broke down.
+Here is the gauntlet of "obvious" possibilities we looked at and why every single one of them was not feasible.
 
 ---
 
-## The "Why Didn't You Just Use X?" Gauntlet
+## The "Why Didn't You Just Use 'X'?" 
 
 ### Possibility 1: Just keep BLE Secure Connections (or Wi-Fi WPA3)?
 Bluetooth Low Energy already has built-in encryption (BLE Secure Connections), and Wi-Fi has WPA3. Why reinvent the wheel?
 
-Because both of them rely on **classical elliptic-curve math** (ECDH P-256 for BLE, Dragonfly/SAE for WPA3). They are fine against simple eavesdroppers today, and completely defenceless against Shor's algorithm—or any accelerated classical/AI-assisted cryptanalysis targeting legacy public-key math. Relying on them leaves the door wide open to Harvest Now, Decrypt Later.
+Because both of them rely on **classical elliptic-curve math** (ECDH P-256 for BLE, Dragonfly/SAE for WPA3). They are fine against simple eavesdroppers today, and completely defenceless against Shor's algorithm or any accelerated classical/AI-assisted cryptanalysis targeting legacy public-key math. Relying on them leaves the door wide open to Harvest Now, Decrypt Later.
 
-**Verdict:** Built for yesterday's threat model, increasingly fragile tomorrow.
+**Verdict:** Built for yesterday's threat model, increasingly fragile in the future.
 
 ### Possibility 2: Just drop PQC into TLS 1.3!
 This is what the web is doing (and what browsers like Chrome, Safari, and Firefox are rapidly rolling out with hybrid key exchange), and researchers have even proposed TLS 1.3 with lattice-based PQC (like ML-KEM and ML-DSA) for e-health systems.
@@ -63,33 +67,24 @@ This is what the web is doing (and what browsers like Chrome, Safari, and Firefo
 On a laptop over Wi-Fi or fibre? Awesome.
 On a wearable over BLE? Brutal.
 
-TLS 1.3 carries a ton of application-layer baggage—certificates, extensions, handshake state machines—designed for TCP/IP networks. Shoving post-quantum keys and signatures through TLS 1.3 over a low-power BLE link causes massive packet fragmentation, extra round trips, and high energy burn on a device that just wants to send 48 bytes of heart-rate data.
+TLS 1.3 carries a ton of application-layer baggage: certificates, extensions, handshake state machines which are designed for TCP/IP networks. Shoving post-quantum keys and signatures through TLS 1.3 over a low-power BLE link causes massive packet fragmentation, extra round trips, and high energy burn on a device that just wants to send 48 bytes of heart-rate data.
 
 **Verdict:** Like putting a semi-truck engine inside a scooter.
 
-### Possibility 3: Put the health data on a Quantum-Safe Blockchain!
-You'd be amazed how many academic papers suggest securing medical IoT with post-quantum blockchains, Ethereum smart contracts, and IPFS.
-
-They're usually evaluated on something like an **Intel Core i7 with 8 GB of RAM**.
-
-A blockchain is great for preventing tampering inside a hospital's cloud database, sure. But it completely ignores the tiny wearable generating the data in the first place. A smartwatch cannot run blockchain consensus or expensive bilinear pairings on a battery.
-
-**Verdict:** Solves the server problem; completely forgets the sensor exists.
-
-### Possibility 4: Switch wireless tech—what about LoRaWAN, Thread, or Zigbee?
+### Possibility 3: What about LoRaWAN, Thread, or Zigbee?
 Maybe BLE is the problem? Let's look at other low-power IoT standards.
 
 Turns out, *every* classic IoT wireless standard was built around one cosy assumption: **public keys are small (32 to 64 bytes).**
 
-Post-quantum keys are *not* small. Even NIST's smallest standardised KEM (**ML-KEM-512**) has an **800-byte public key** and a **768-byte ciphertext**. Jump up to ML-KEM-1024 and you're looking at **1,568 bytes**—a **12× to 25× explosion** in size.
+Post-quantum keys are *not* small. Even NIST's smallest standardised KEM (**ML-KEM-512**) has an **800-byte public key** and a **768-byte ciphertext**. Jump up to ML-KEM-1024 and you're looking at **1,568 bytes**: a **12× to 25× explosion** in size.
 
 Look what happens when you try to shove an 800-byte key through standard IoT wireless pipes:
 - **LoRaWAN:** Regional duty-cycle rules can cap payloads to just **51 bytes**.
 - **Thread / 6LoWPAN (IEEE 802.15.4):** Hard MTU limit of **127 bytes**.
 - **BLE (default):** Starts at an ATT MTU of **23 bytes** (only 20 bytes of actual payload!) unless you explicitly negotiate it up to 512 bytes.
-- **Zigbee:** Relies on rigid, centrally managed pre-shared keys via a Trust Centre—painful to upgrade to ephemeral post-quantum key exchange.
+- **Zigbee:** Relies on rigid, centrally managed pre-shared keys via a Trust Centre which is painful to upgrade to ephemeral post-quantum key exchange.
 
-Don't take my word for it—**try squeezing a quantum key through these wireless pipes yourself:**
+A fun graphic for you to try: **try squeezing a quantum key through these wireless channels yourself:**
 
 <div class="pq-sim-card" id="pq-packet-sim">
   <div class="pq-sim-header">
@@ -362,55 +357,53 @@ Don't take my word for it—**try squeezing a quantum key through these wireless
 })();
 </script>
 
-### Possibility 5: Just use lightweight symmetric crypto (or let the gateway proxy it)?
+### Possibility 4: Just use lightweight symmetric crypto?
 Symmetric algorithms like **AES-256** and **ASCON** are already quantum-resistant (Grover's algorithm only halves their effective security, so 256-bit keys still give you 128-bit quantum security). And some proposals only solve post-quantum *signatures* (like LiteQSign) or let a powerful gateway handle PQC on the sensor's behalf.
 
 The problem?
-- Pure symmetric crypto doesn't give you **ephemeral key agreement**—if you never establish fresh, independent session keys, one leaked long-term key ruins everything.
-- Letting the gateway proxy PQC on the sensor's behalf leaves the **wearable-to-gateway wireless hop**—the exact link an attacker with a Bluetooth sniffer can record—completely unprotected.
+- Pure symmetric crypto doesn't give you **ephemeral key agreement**: if you never establish fresh, independent session keys, one leaked long-term key ruins everything.
+- Letting the gateway proxy PQC on the sensor's behalf leaves the **wearable-to-gateway wireless hop**, the exact link an attacker with a Bluetooth sniffer can record, completely unprotected.
 
 ---
 
-## The Bonus Boss Fight: "Why Didn't You Just Use Kerberos?"
+## "Why Didn't You Just Use Kerberos?"
 
 After presenting PQ-LiteKEM at **ACM CCS in The Hague**, someone from the **Max Planck Institute** came up with a genuinely sharp question:
 
 > *"Why didn't you just use Kerberos? Core Kerberos is symmetric-key based, so isn't it already post-quantum ready?"*
 
-Honestly, I loved this question—because on paper, it sounds *so* reasonable! Classic Kerberos (RFC 4120) uses symmetric encryption (like AES-256) and a trusted Key Distribution Centre (KDC) to hand out session tickets. Since it doesn't rely on RSA or elliptic curves by default, Shor's algorithm doesn't directly break it.
+Honestly, I loved this question: because on paper, it sounds *so* reasonable! Classic Kerberos (RFC 4120) uses symmetric encryption (like AES-256) and a trusted Key Distribution Centre (KDC) to hand out session tickets. Since it doesn't rely on RSA or elliptic curves by default, Shor's algorithm doesn't directly break it.
 
 So why didn't we just slap Kerberos onto our smartwatch and call it a day? Four very real engineering reasons:
 
 1. **No Perfect Forward Secrecy (The HNDL Trap):**
    This is the killer. In pure symmetric Kerberos, the KDC encrypts your session key under your *long-term* shared key. That means if an attacker records your wireless traffic today and compromises the KDC—or extracts the long-term key from a lost or decommissioned medical watch five years later—they can go back and **decrypt every past session**.
-   Wait: can't Kerberos get forward secrecy using PKINIT with a post-quantum KEM? Yes! *Except* now you're right back to transmitting 800-byte PQC keys over BLE—only this time you're also dragging along all of Kerberos's ticket and ASN.1 machinery.
+   Wait: can't Kerberos get forward secrecy using PKINIT with a post-quantum KEM? Yes! *Except* now you're right back to transmitting 800-byte PQC keys over BLE, only this time you're also dragging along all of Kerberos's ticket and ASN.1 machinery.
 
 2. **It demands an always-online KDC:**
    Kerberos expects a multi-step dance with a live Key Distribution Centre (Authentication Server → Ticket-Granting Ticket → Ticket-Granting Server → Service Ticket) before you ever talk to the actual service. A BLE medical wearable doesn't even speak IP directly—and if a patient walks outside or loses home Wi-Fi, their ECG sensor still needs to authenticate *locally* to its edge gateway without phoning a hospital server first.
 
 3. **Strict wall-clock synchronisation:**
-   Anyone who has ever debugged Active Directory knows Kerberos's most famous headache: **clock skew**. Kerberos relies on synchronised wall-clock timestamps (usually within 5 minutes) to stop replay attacks. Tiny medical sensors often don't have NTP access or a battery-backed Real-Time Clock—their clock resets every time they reboot. (In Part 2, you'll see how we avoided wall-clock time altogether using simple monotonic device-local counters.)
+   Anyone who has ever debugged Active Directory knows Kerberos's most famous headache: **clock skew**. Kerberos relies on synchronised wall-clock timestamps (usually within 5 minutes) to stop replay attacks. Tiny medical sensors often don't have NTP access or a battery-backed Real-Time Clock, their clock resets every time they reboot. (In Part 2, you'll see how we avoided wall-clock time altogether using simple monotonic device-local counters.)
 
 4. **Enterprise-sized protocol bloat:**
    Kerberos was built for corporate LANs, not coin-cell wearables. ASN.1 DER encoding, realms, principal names, and bulky encrypted tickets are fine over gigabit Ethernet, and painful over a noisy BLE link with kilobytes of RAM.
 
-In short: Kerberos is battle-tested and brilliant for enterprise networks, and yes, its symmetric core sidesteps Shor's algorithm—but it wasn't built for offline-capable, clock-less, battery-starved medical wearables that need **true post-quantum forward secrecy** against HNDL.
+In short: Kerberos is battle-tested and brilliant for enterprise networks, and yes, its symmetric core sidesteps Shor's algorithm, but it wasn't built for offline-capable, clock-less, battery-starved medical wearables that need **true post-quantum forward secrecy** against HNDL.
 
 ---
 
-## The Plot Twist That Shaped Everything
+## How it shaped up?
 
 After hitting all of those walls, one realisation completely changed how we designed our protocol:
 
 > **On a constrained wireless wearable, post-quantum *math* isn't the bottleneck. The *radio* is.**
 
-Most people assume lattice cryptography will melt a tiny microcontroller's CPU. As we discovered later on real hardware, an ESP32-S3 can generate an ML-KEM-512 keypair in **3 milliseconds**. What actually drains the battery and stalls the handshake is pushing ~1.8 kB of post-quantum key material over a low-power radio—especially now that December 2026's advisories have turned PQC on embedded hardware from a "2030 nice-to-have" into an immediate engineering requirement.
+Most people assume lattice cryptography will melt a tiny microcontroller's CPU. As we discovered later on real hardware, an ESP32-S3 can generate an ML-KEM-512 keypair in **3 milliseconds**. What actually drains the battery and stalls the handshake is pushing ~1.8 kB of post-quantum key material over a low-power radio, especially now that December 2026's advisories have turned PQC on embedded hardware from a "2030 nice-to-have" into an immediate engineering requirement.
 
 Once you see that, the design goal becomes crystal clear:
 - **Never** run PQC for strangers (authenticate cheaply first).
 - **Never** run PQC per packet (do it once per session, then switch to fast AES-256-GCM).
 - **Never** store cloneable secrets in plain flash memory, and **wipe** ephemeral keys the instant you're done.
 
-In **Part 2**, I'll explain how ML-KEM-512 actually works without any scary math, walk through the 4 engineering tricks behind **PQ-LiteKEM**, and show how we threw two automated "robot hackers" (Scyther and ProVerif) at our design to try to break it.
-
-*See you in Part 2!*
+In **Part 2**, I'll explain how ML-KEM-512 actually works, walk through the 4 engineering tricks behind **PQ-LiteKEM**.
