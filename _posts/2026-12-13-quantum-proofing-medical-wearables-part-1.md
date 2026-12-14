@@ -28,7 +28,7 @@ First, there is **Harvest Now, Decrypt Later (HNDL)**. Today, almost every wirel
 > **Quick pointer:: What even is Shor's algorithm?**
 > Take RSA, one of the pillars of modern encryption: it works by picking two huge secret prime numbers and multiplying them together to create one massive public number. Multiplying them is instant, even on a cheap laptop—but going backwards to **factorise** that giant number and find the original two primes is practically impossible for a regular computer. (Elliptic-curve crypto, like the ECDH used in Bluetooth, relies on a closely related one-way puzzle.)
 >
-> In 1994, Peter Shor showed that a quantum computer breaks that assumption. Instead of guessing factors one by one, it spots a hidden repeating pattern in the maths and can factorise those huge numbers—and break elliptic curves—in hours instead of millions of years. Symmetric encryption (like AES-256) and lattice-based PQC (like ML-KEM) don't rely on prime factorisation or elliptic curves, so Shor's algorithm doesn't break them.
+> In 1994, Peter Shor showed that a quantum computer breaks that assumption. Instead of guessing factors one by one, it spots a hidden repeating pattern in the maths and can factorise those huge numbers, and break elliptic curves, in hours instead of millions of years. Symmetric encryption (like AES-256) and lattice-based PQC (like ML-KEM) don't rely on prime factorisation or elliptic curves, so Shor's algorithm doesn't break them.
 
 Second, **we may not even get to wait for a full-scale quantum computer.** Just two weeks ago, on 2 December 2026, the [NSA, CISA, and ONCD issued an urgent advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) revealing that US frontier AI models have demonstrated mathematical breakthroughs affecting some cryptography currently in use, calling for an *immediate* push toward NIST post-quantum standards rather than waiting around for 2030. On the very same day, [nine major tech and AI companies—including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle—released a joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) backing that warning and urging organisations to accelerate their PQC transition as soon as possible. (Coming right after Anthropic's late-November lattice research papers and the UK NCSC's response, the message across industry and government is loud and clear: stop treating classical crypto as safe for the rest of the decade.)
 
@@ -46,6 +46,7 @@ The catch? All those shiny new NIST post-quantum algorithms were designed and be
 In a medical IoT (IoMT) setup, your data travels from a **Tier-1 sensor** (a wearable watch or skin patch) → an **Edge Gateway** (a smartphone or Raspberry Pi) → the **Cloud**.
 
 ![The Setup](/assets/images/PQCResearch/perceptionlayer.png)
+
 *The Perception Layer and the Architectural setup*
 
 The Edge Gateway and the Cloud have plenty of power, RAM, and CPU. The Tier-1 sensor does not. It runs on a tiny microcontroller, a small battery, and a noisy, low-power wireless link (usually BLE) that loses packets whenever your arm moves behind your torso (*body shadowing*).
