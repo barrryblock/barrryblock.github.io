@@ -25,9 +25,10 @@ Fair question. And if we were only talking about a single heartbeat reading, the
 
 First, there is **Harvest Now, Decrypt Later (HNDL)**. Today, almost every wireless medical wearable talks to a nearby phone or edge gateway over Bluetooth Low Energy (BLE) using classical elliptic-curve cryptography (ECDH). An attacker doesn't need a quantum computer today, they just need a cheap radio receiver to quietly record and archive that encrypted traffic. Once a Cryptographically Relevant Quantum Computer (CRQC) arrives running Shor's algorithm, they can retroactively crack those old handshakes and decrypt the archived data.
 
-> **Quick pointer::: What even is Shor's algorithm?**
-> Most of today's internet encryption (RSA, Diffie-Hellman, and the elliptic-curve maths inside Bluetooth) relies on one-way puzzles that are easy to scramble and brutally slow to reverse, like multiplying two gigantic prime numbers together (instant) versus figuring out which two primes produced that giant number.
-> In 1994, mathematician Peter Shor showed that a quantum computer doesn't have to brute-force those puzzles one guess at a time. Instead, it uses quantum interference to spot a **hidden repeating rhythm (period)** buried inside the maths, collapsing a "heat-death-of-the-universe" calculation down to hours or minutes. The catch? Shor's algorithm specifically wrecks classical public-key maths (RSA and elliptic curves), it *doesn't* break symmetric encryption like AES-256 or newer lattice-based maths like ML-KEM, because they don't have that neat repeating pattern to exploit.
+> **Quick pointer:: What even is Shor's algorithm?**
+> Take RSA, one of the pillars of modern encryption: it works by picking two huge secret prime numbers and multiplying them together to create one massive public number. Multiplying them is instant, even on a cheap laptop—but going backwards to **factorise** that giant number and find the original two primes is practically impossible for a regular computer. (Elliptic-curve crypto, like the ECDH used in Bluetooth, relies on a closely related one-way puzzle.)
+>
+> In 1994, Peter Shor showed that a quantum computer breaks that assumption. Instead of guessing factors one by one, it spots a hidden repeating pattern in the maths and can factorise those huge numbers—and break elliptic curves—in hours instead of millions of years. Symmetric encryption (like AES-256) and lattice-based PQC (like ML-KEM) don't rely on prime factorisation or elliptic curves, so Shor's algorithm doesn't break them.
 
 Second, **we may not even get to wait for a full-scale quantum computer.** Just two weeks ago, on 2 December 2026, the [NSA, CISA, and ONCD issued an urgent advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) revealing that US frontier AI models have demonstrated mathematical breakthroughs affecting some cryptography currently in use, calling for an *immediate* push toward NIST post-quantum standards rather than waiting around for 2030. On the very same day, [nine major tech and AI companies—including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle—released a joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) backing that warning and urging organisations to accelerate their PQC transition as soon as possible. (Coming right after Anthropic's late-November lattice research papers and the UK NCSC's response, the message across industry and government is loud and clear: stop treating classical crypto as safe for the rest of the decade.)
 
@@ -43,6 +44,9 @@ The catch? All those shiny new NIST post-quantum algorithms were designed and be
 ## The Perception Layer
 
 In a medical IoT (IoMT) setup, your data travels from a **Tier-1 sensor** (a wearable watch or skin patch) → an **Edge Gateway** (a smartphone or Raspberry Pi) → the **Cloud**.
+
+![The Setup](/assets/images/PQCResearch/perceptionlayer.png)
+*The Perception Layer and the Architectural setup*
 
 The Edge Gateway and the Cloud have plenty of power, RAM, and CPU. The Tier-1 sensor does not. It runs on a tiny microcontroller, a small battery, and a noisy, low-power wireless link (usually BLE) that loses packets whenever your arm moves behind your torso (*body shadowing*).
 
@@ -372,24 +376,9 @@ After presenting PQ-LiteKEM at **ACM CCS in The Hague**, someone from the **Max 
 
 > *"Why didn't you just use Kerberos? Core Kerberos is symmetric-key based, so isn't it already post-quantum ready?"*
 
-Honestly, I loved this question: because on paper, it sounds *so* reasonable! Classic Kerberos (RFC 4120) uses symmetric encryption (like AES-256) and a trusted Key Distribution Centre (KDC) to hand out session tickets. Since it doesn't rely on RSA or elliptic curves by default, Shor's algorithm doesn't directly break it.
+It's a fair point—classic Kerberos uses symmetric encryption (like AES-256) and a Key Distribution Centre (KDC), so Shor's algorithm doesn't directly break it.
 
-So why didn't we just slap Kerberos onto our smartwatch and call it a day? Four very real engineering reasons:
-
-1. **No Perfect Forward Secrecy (The HNDL Trap):**
-   This is the killer. In pure symmetric Kerberos, the KDC encrypts your session key under your *long-term* shared key. That means if an attacker records your wireless traffic today and compromises the KDC—or extracts the long-term key from a lost or decommissioned medical watch five years later—they can go back and **decrypt every past session**.
-   Wait: can't Kerberos get forward secrecy using PKINIT with a post-quantum KEM? Yes! *Except* now you're right back to transmitting 800-byte PQC keys over BLE, only this time you're also dragging along all of Kerberos's ticket and ASN.1 machinery.
-
-2. **It demands an always-online KDC:**
-   Kerberos expects a multi-step dance with a live Key Distribution Centre (Authentication Server → Ticket-Granting Ticket → Ticket-Granting Server → Service Ticket) before you ever talk to the actual service. A BLE medical wearable doesn't even speak IP directly—and if a patient walks outside or loses home Wi-Fi, their ECG sensor still needs to authenticate *locally* to its edge gateway without phoning a hospital server first.
-
-3. **Strict wall-clock synchronisation:**
-   Anyone who has ever debugged Active Directory knows Kerberos's most famous headache: **clock skew**. Kerberos relies on synchronised wall-clock timestamps (usually within 5 minutes) to stop replay attacks. Tiny medical sensors often don't have NTP access or a battery-backed Real-Time Clock, their clock resets every time they reboot. (In Part 2, you'll see how we avoided wall-clock time altogether using simple monotonic device-local counters.)
-
-4. **Enterprise-sized protocol bloat:**
-   Kerberos was built for corporate LANs, not coin-cell wearables. ASN.1 DER encoding, realms, principal names, and bulky encrypted tickets are fine over gigabit Ethernet, and painful over a noisy BLE link with kilobytes of RAM.
-
-In short: Kerberos is battle-tested and brilliant for enterprise networks, and yes, its symmetric core sidesteps Shor's algorithm, but it wasn't built for offline-capable, clock-less, battery-starved medical wearables that need **true post-quantum forward secrecy** against HNDL.
+The issue is practicality. A medical smartwatch is a tiny, low-powered IoT device that moves around with the patient and won't always have internet access. Running and maintaining an extra Kerberos server in a hospital just to authenticate a small BLE watch: especially one that requires an always-online KDC, strict clock sync, and heavy enterprise tickets, doesn't make sense. On top of that, pure symmetric Kerberos doesn't give you Perfect Forward Secrecy (if a long-term key leaks years later, past recordings can still be decrypted), and bolting PQC onto it brings back the exact BLE payload problem we were trying to solve in the first place.
 
 ---
 
