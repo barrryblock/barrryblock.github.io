@@ -377,7 +377,7 @@ After presenting PQ-LiteKEM at **ACM CCS in The Hague**, someone from the **Max 
 
 > *"Why didn't you just use Kerberos? Core Kerberos is symmetric-key based, so isn't it already post-quantum ready?"*
 
-It's a fair point—classic Kerberos uses symmetric encryption (like AES-256) and a Key Distribution Centre (KDC), so Shor's algorithm doesn't directly break it.
+It's a fair point because classic Kerberos uses symmetric encryption (like AES-256) and a Key Distribution Centre (KDC), so Shor's algorithm doesn't directly break it.
 
 The issue is practicality. A medical smartwatch is a tiny, low-powered IoT device that moves around with the patient and won't always have internet access. Running and maintaining an extra Kerberos server in a hospital just to authenticate a small BLE watch: especially one that requires an always-online KDC, strict clock sync, and heavy enterprise tickets, doesn't make sense. On top of that, pure symmetric Kerberos doesn't give you Perfect Forward Secrecy (if a long-term key leaks years later, past recordings can still be decrypted), and bolting PQC onto it brings back the exact BLE payload problem we were trying to solve in the first place.
 

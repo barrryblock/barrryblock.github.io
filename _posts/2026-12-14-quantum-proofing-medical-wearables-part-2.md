@@ -465,6 +465,10 @@ For our wearable protocol, we specifically chose **ML-KEM-512** because it is th
 
 Instead of throwing a wall of protocol equations at you, let's build **PQ-LiteKEM** the same way we designed it: one engineering problem at a time.
 
+![PQ-LiteKEM Protocol Flow Diagram](/assets/images/PQCResearch/PQLite-simple.png)
+
+*Figure: PQ-LiteKEM simple message flow between the Medical Sensor Node (MSN) and Edge Gateway (EG).*
+
 ### 1. Authenticate Cheaply First
 Imagine an attacker sitting in a hospital waiting room spamming Bluetooth connection requests at a patient's ECG watch. If the watch immediately generates ML-KEM keys and transmits 800-byte payloads to every stranger that says hello, its battery will be dead before lunch.
 
@@ -513,10 +517,6 @@ That means the gateway can verify ordering and freshness without even decrypting
 ## The PQ-LiteKEM Protocol Flow
 
 Here is the full end-to-end message flow across all phases, from offline clinic provisioning (Phase 0) through lightweight mutual auth (Phase 1), ML-KEM-512 encapsulation (Phase 2), session key derivation (Phase 3), and encrypted telemetry (Phase 4):
-
-![PQ-LiteKEM Protocol Flow Diagram](/assets/images/PQCResearch/PQLite-simple.png)
-
-*Figure: PQ-LiteKEM simple message flow between the Medical Sensor Node (MSN) and Edge Gateway (EG).*
 
 ![PQ-LiteKEM Protocol Flow Diagram](/assets/images/PQCResearch/PQLite-detailed.png)
 
