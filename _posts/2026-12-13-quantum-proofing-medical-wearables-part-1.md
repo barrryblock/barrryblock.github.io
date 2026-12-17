@@ -49,6 +49,11 @@ In a medical IoT (IoMT) setup, your data travels from a **Tier-1 sensor** (a wea
 
 *The Perception Layer and the Architectural setup*
 
+![The Devices](/assets/images/PQCResearch/devices.jpg){: width="400" }
+
+*The Watch and the Raspberry Pi*
+
+
 The Edge Gateway and the Cloud have plenty of power, RAM, and CPU. The Tier-1 sensor does not. It runs on a tiny microcontroller, a small battery, and a noisy, low-power wireless link (usually BLE) that loses packets whenever your arm moves behind your torso (*body shadowing*).
 
 So when I started this project, I didn't immediately jump to inventing a brand-new protocol. Like any lazy, sorry, *pragmatic* engineer, I asked: **"Can't we just reuse something that already exists?"**

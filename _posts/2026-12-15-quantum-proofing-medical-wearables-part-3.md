@@ -17,6 +17,10 @@ If you have ever built embedded software, you already know what happens next. In
 
 ## The Lab Bench: Hardware & Software Stack
 
+![The Lab Bench](/assets/images/PQCResearch/final-measurrements.jpg){: width="400" }
+
+*The Lab Bench/ Hardware Stack*
+
 To keep this grounded in real Tier-1 medical IoT constraints (not a laptop pretending to be a sensor), we built a two-device BLE testbed:
 
 - **The Wearable Sensor (MSN):** A **LilyGo T-Watch S3** powered by an **ESP32-S3** (dual-core Xtensa LX7 @ 240 MHz, 8 MB PSRAM). It runs Arduino C++ with **wolfSSL 5.7.6** for ML-KEM-512, AES-256-GCM, and HMAC-SHA3-256, **NimBLE-Arduino 2.2.3** for the BLE peripheral stack, and LVGL 9.4 to display the live handshake phases on the watch screen.
