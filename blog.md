@@ -8,6 +8,17 @@ permalink: /blog/
 
 <p>For more details about my background and research, visit the <a href="/about">About Me</a> page.</p>
 
+<h2>Research Blogs</h2>
+<ul>
+  {% for post in site.posts %}
+    {% if post.categories contains "research" %}
+      <li>
+        <a href="{{ post.url }}">{{ post.title }}</a> – {{ post.date | date: "%B %d, %Y" }}
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
 <h2>Opinion Pieces</h2>
 <ul>
   {% for post in site.posts %}
