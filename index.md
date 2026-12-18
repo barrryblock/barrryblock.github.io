@@ -1,50 +1,59 @@
 ---
 title: Dev → Sec
 layout: default
+hide_title: true
 ---
+
+<section class="hero">
+  <img src="/assets/images/profile.JPG" alt="John Prasad" class="profile-avatar hero-avatar">
+  <div class="hero-text">
+    <h1 class="page-title">Dev → Sec</h1>
+    <p class="hero-subtitle">Hey, I'm <strong>John Prasad</strong>, a cyber security researcher &amp; engineer by day, homelab tinkerer and music nerd off the clock.</p>
+  </div>
+</section>
 
 <div class="content-container">
   <div class="content-box">
     <h2>About Me</h2>
     <p>
-        I am <strong>John Prasad</strong>, a <strong>Cyber Security Researcher</strong> and <strong>Engineer</strong> specialising in the intersection of <strong>Threat Intelligence</strong>, <strong>Detection Engineering</strong>, and <strong>Cloud Security</strong>. With a career that evolved from <strong>Senior Software Engineering</strong> at CGI (Shell UK) to advanced research at the <strong>University of Warwick</strong>, I focus on building resilient, automated security architectures.
+      I started out building software as a Senior Software Engineer at CGI (Shell UK) before getting hooked on security and moving into research at the <strong>University of Warwick</strong>. Today I work across <strong>Threat Intelligence</strong>, <strong>Detection Engineering</strong>, <strong>Cloud Security</strong>, and <strong>Post-Quantum Cryptography</strong>.
     </p>
     <p>
-        My work spans developing <strong>scalable CTI pipelines</strong> using OpenStack and OpenCTI, engineering <strong>DevSecOps</strong> workflows with "Shift-Left" CI/CD principles, and researching <strong>Post-Quantum Cryptography</strong> for secure protocols. Whether I am hardening <strong>Kubernetes</strong> clusters or designing <strong>Zero Trust</strong> biometric systems, my goal is to translate complex raw data into actionable, high-fidelity defense strategies.
+      Whether I'm wiring up OpenCTI pipelines, hardening Kubernetes clusters, or exploring Zero Trust architectures, I like turning messy security problems into practical, automated defenses.
     </p>
-    <p><a href="./about">Read More About Me</a></p>
+    <p><a class="btn-link" href="/about">Read More About Me →</a></p>
   </div>
-  
+
   <div class="content-box">
     <h2>Blog</h2>
-    <p>In my blog, I will share insights on <strong>Cyber Threat Intelligence, Security Automation, Risk Mitigation</strong>, and <strong>emerging cybersecurity trends</strong>. Additionally, I have documented my journey through my <strong>MSc in Cyber Security Engineering</strong>, discussing the key modules I studied, my master's thesis, and the valuable lessons I learned throughout the program. I am writing about how I am running a comlicated HomeLab as well. Stay tuned for in-depth articles and technical explorations!</p>
-    <p><a href="./blog">Read My Blog</a></p>
+    <p>
+      This is where I write about <strong>Threat Intelligence, Security Automation, Post-Quantum Crypto</strong>, and the occasional rabbit hole from my <strong>Kubernetes homelab</strong>. You'll also find notes and projects from my <strong>MSc in Cyber Security Engineering</strong>.
+    </p>
+    <p><a class="btn-link" href="/blog">Read My Blog →</a></p>
   </div>
-
 </div>
 
-<style>
-  .content-container {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      max-width: 1200px;
-      margin: auto;
-      padding: 20px;
-  }
+<h2>Latest Posts</h2>
+<ul class="post-list">
+  {% for post in site.posts limit:5 %}
+    <li>
+      <a href="{{ post.url }}">{{ post.title }}</a>
+      <span class="post-date">{{ post.date | date: "%b %d, %Y" }}</span>
+    </li>
+  {% endfor %}
+</ul>
 
-  .content-box {
-      width: 48%;
-  }
-
-  /* Stack into one column on mobile */
-  @media (max-width: 768px) {
-      .content-container {
-          flex-direction: column;
-      }
-
-      .content-box {
-          width: 100%;
-      }
-  }
-</style>
+<section class="currently-strip" aria-label="Currently">
+  <div class="currently-item">
+    <span class="currently-label">Researching</span>
+    <p>Post-quantum cryptography for medical wearables &amp; threat intelligence pipelines.</p>
+  </div>
+  <div class="currently-item">
+    <span class="currently-label">Tinkering</span>
+    <p>Running an overly complicated Kubernetes homelab &amp; automating DevSecOps workflows.</p>
+  </div>
+  <div class="currently-item">
+    <span class="currently-label">Off the Clock</span>
+    <p>Making music somewhere on the internet, if you know where to look.</p>
+  </div>
+</section>

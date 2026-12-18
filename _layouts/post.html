@@ -9,7 +9,22 @@ layout: default
       {% if page.author %} · {{ page.author }}{% endif %}
     </p>
   </header>
+
   <div class="post-content">
     {{ content }}
+  </div>
+
+  <div class="post-footer-nav">
+    {% if page.categories.size > 0 or page.tags.size > 0 %}
+    <div class="post-tags">
+      {% for cat in page.categories %}
+        <span class="tag-pill">{{ cat }}</span>
+      {% endfor %}
+      {% for tag in page.tags %}
+        <span class="tag-pill">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <a class="btn-link" href="{{ '/blog/' | relative_url }}">← Back to Blog</a>
   </div>
 </article>

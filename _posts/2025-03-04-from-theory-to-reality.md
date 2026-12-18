@@ -1,8 +1,7 @@
 ---
 title: "From Theory to Reality: Designing a Secure Clinic Infrastructure"
+date: 2025-03-04
 categories: [MSc]
----
-
 ---
 
 ## Introduction
@@ -44,9 +43,9 @@ My proposed solution? **An OpenID Connect (OIDC)-based Single Sign-On (SSO) syst
 
 
 #### **Security Impact:**
-✅ **Eliminates multiple credentials**—One authentication session grants access to multiple systems.  
-✅ **Reduces attack surface**—Centralized authentication allows uniform security policies.  
-✅ **Enhances compliance**—Logs and audits align with GDPR & HIPAA.
+- **Eliminates multiple credentials**—One authentication session grants access to multiple systems.  
+- **Reduces attack surface**—Centralized authentication allows uniform security policies.  
+- **Enhances compliance**—Logs and audits align with GDPR & HIPAA.
 
 ---
 
@@ -63,9 +62,9 @@ Healthcare data is a prime target for cybercriminals. Implementing a strong **hy
 
 
 #### **Security Impact:**
-✅ **Confidentiality & Integrity**—AES-GCM ensures both encryption and tamper resistance.  
-✅ **Key Exchange Security**—RSA/ECDH secures AES keys, preventing unauthorized access.  
-✅ **Authentication & Verification**—HMAC prevents undetected modifications.
+- **Confidentiality & Integrity**—AES-GCM ensures both encryption and tamper resistance.  
+- **Key Exchange Security**—RSA/ECDH secures AES keys, preventing unauthorized access.  
+- **Authentication & Verification**—HMAC prevents undetected modifications.
 
 ---
 
@@ -80,9 +79,9 @@ Even the strongest encryption is ineffective without proper key management. I de
 - **X.509 Certificates & OCSP** for real-time revocation and certificate validation.
 
 #### **Security Impact:**
-✅ **Tamper-resistant key storage**—HSMs ensure private keys never leave hardware.  
-✅ **Granular access control**—Cloud KMS enforces role-based permissions.  
-✅ **Reduced key compromise risks**—Automated rotation and revocation mechanisms.
+- **Tamper-resistant key storage**—HSMs ensure private keys never leave hardware.  
+- **Granular access control**—Cloud KMS enforces role-based permissions.  
+- **Reduced key compromise risks**—Automated rotation and revocation mechanisms.
 
 ---
 
@@ -98,9 +97,9 @@ To prevent eavesdropping and MITM attacks, I enforced:
 
 
 #### **Security Impact:**
-✅ **Prevents passive & active interception attacks**.  
-✅ **Ensures confidentiality of API & system interactions**.  
-✅ **Complies with GDPR & HIPAA communication security mandates**.
+- **Prevents passive & active interception attacks**.  
+- **Ensures confidentiality of API & system interactions**.  
+- **Complies with GDPR & HIPAA communication security mandates**.
 
 ---
 
@@ -120,10 +119,6 @@ Before deployment, I validated the cryptographic architecture using **CrypTool s
 
 This experience directly aligns with the challenges Security Analysts and Cloud Security Engineers tackle daily:
 
-🎯 **Threat modeling & risk analysis**—Identifying vulnerabilities in complex systems.  
-🎯 **Architecting security solutions**—Designing SSO, encryption, and access controls.  
-🎯 **Implementing secure cloud practices**—Ensuring compliance and resilience in cloud environments.
-
-
----
-
+- **Threat modeling & risk analysis**—Identifying vulnerabilities in complex systems.  
+- **Architecting security solutions**—Designing SSO, encryption, and access controls.  
+- **Implementing secure cloud practices**—Ensuring compliance and resilience in cloud environments.

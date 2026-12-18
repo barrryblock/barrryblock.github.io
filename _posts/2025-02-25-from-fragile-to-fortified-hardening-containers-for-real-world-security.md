@@ -4,8 +4,6 @@ date: 2025-02-25
 categories: [MSc]
 ---
 
----
-
 When I started my *Cybersecurity in Virtualisation Systems* module, I thought I knew container security. Spoiler: I didn’t. I had worked with Docker before, understood the basics of least privilege, and had even dabbled in some security best practices. But this module pushed me to take security hardening to a whole new level—transforming two vulnerable containers (a database and an app server) into hardened, resilient systems.
 
 This wasn’t just an academic exercise; it was a deep dive into real-world security threats and defenses that directly align with the challenges **Security Analysts** and **Cloud Security Engineers** tackle every day.
@@ -53,14 +51,14 @@ FROM debian:slim
 - Result: Reduced vulnerabilities from **2100 CVEs** to **220**, with only **one critical CVE** remaining.
 
 ### **2. Stripping Away Unnecessary Access**
-#### 🔒 **No More SSH**
+#### **No More SSH**
 ```sh
 # Ensure SSH is not installed
 RUN apt-get remove -y openssh-server
 ```
 - Eliminated SSH access to prevent brute-force attacks and unauthorized entry.
 
-#### 🔑 **Least Privilege (User Remapping)**
+#### **Least Privilege (User Remapping)**
 ```sh
 # Create a non-root user for running the container
 RUN useradd -m -s /bin/bash appuser
@@ -78,7 +76,7 @@ USER appuser
 - Separated the Docker daemon process into a different **PID namespace**, making it appear as if it runs with root privileges while actually running as a non-root user.
 
 ### **3. Enforcing Mandatory Access Controls**
-#### 🛡️ **Seccomp Profiles**
+#### **Seccomp Profiles**
 ```json
 {
   "defaultAction": "SCMP_ACT_ALLOW",
@@ -92,7 +90,7 @@ USER appuser
 ```
 - Blocked risky syscalls like `rmdir`, `chmod`, `mount`, preventing attackers from modifying the container environment.
 
-#### 🛡️ **AppArmor Security Policies**
+#### **AppArmor Security Policies**
 ```sh
 # Load AppArmor profile
 apparmor_parser -r -W /etc/apparmor.d/containers/docker-nginx
@@ -100,14 +98,14 @@ apparmor_parser -r -W /etc/apparmor.d/containers/docker-nginx
 - Applied AppArmor to **limit web server access** to only necessary files and directories.
 
 ### **4. Secrets Management & Network Security**
-#### 🔐 **Securing Secrets with Docker Secrets**
+#### **Securing Secrets with Docker Secrets**
 ```sh
 # Store secrets securely in Docker Secrets
 echo "dbpassword" | docker secret create db_password -
 ```
 - No plaintext passwords—secrets are encrypted and only accessible to authorized containers.
 
-#### 🌐 **Minimizing Exposed Ports**
+#### **Minimizing Exposed Ports**
 ```yaml
 services:
   web:
@@ -122,13 +120,13 @@ services:
 
 After applying these hardening strategies:
 
-✅ **Container Image Size Reduction** → Leaner, faster, and more secure.
+- **Container Image Size Reduction** → Leaner, faster, and more secure.
 
-✅ **Vulnerability Reduction** → From **2100 CVEs** to **220**, with only **one critical CVE**.
+- **Vulnerability Reduction** → From **2100 CVEs** to **220**, with only **one critical CVE**.
 
-✅ **Stronger Access Controls** → No root, no SSH, no excessive syscalls, strict AppArmor.
+- **Stronger Access Controls** → No root, no SSH, no excessive syscalls, strict AppArmor.
 
-✅ **Improved Security Posture** → Database and web server now significantly harder to exploit.
+- **Improved Security Posture** → Database and web server now significantly harder to exploit.
 
 ---
 
@@ -143,5 +141,3 @@ As I continue my cybersecurity journey, one thing is clear: **a secure cloud inf
 
 ### **Want to See the Full Hardening Process?**
 I’ve documented the full security configurations, including **AppArmor profiles, Seccomp rules, and vulnerability scan reports**. Feel free to reach out if you’re interested!
-
----

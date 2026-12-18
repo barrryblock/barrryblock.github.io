@@ -5,8 +5,6 @@ categories: [homelab, kubernetes, jekyll, monitoring, load balancer]
 tags: [microk8s, ingress, traefik, metallb]
 ---
 
-# Escaping the Ingress Apocalypse: Why I Fled to Traefik
-
 In my previous post, I successfully over-engineered my simple Jekyll blog into a dual-stack, hot-reloading Kubernetes cluster. I had Git Worktrees, I had Prometheus probes, and I had the industry-standard NGINX Ingress controller directing traffic. It was stable. It was functional.
 
 And then I read the news.

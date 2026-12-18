@@ -1,9 +1,7 @@
 ---
 title: "Mastering Security Architecture: Designing a Resilient Corporate Network"
+date: 2025-02-26
 categories: [MSc]
----
-
-
 ---
 
 ## Introduction
@@ -35,7 +33,7 @@ I tackled these challenges by implementing:
 
 ## Network Architecture: A Peek Under the Hood
 
-### 📍 **VLAN Segmentation**
+### **VLAN Segmentation**
 Dividing the network into VLANs ensured departments only had access to what they needed:
 - **VLAN 10 - Sales:** Customer interaction tools, restricted access
 - **VLAN 20 - R&D:** High-performance computing, access to internal dev tools
@@ -48,7 +46,7 @@ This setup enforced **Zero Trust principles**, ensuring that even within the com
 
 ---
 
-### 🔒 **Security Measures: Keeping Threats at Bay**
+### **Security Measures: Keeping Threats at Bay**
 
 Security is **never an afterthought**—here’s what I implemented to protect the network:
 
@@ -107,6 +105,3 @@ To ensure a robust security posture while leveraging cloud capabilities, the fol
 ## Final Thoughts
 
 This project wasn’t just an assignment—it was an opportunity to **apply security best practices in a practical scenario**. It sharpened my skills in **network defense, security architecture, and cloud security**, aligning with my aspirations in Cyber Security.
-
----
-

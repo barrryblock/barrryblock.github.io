@@ -6,9 +6,6 @@ categories: [MSc]
 tags: [AMI, Smart Meters, OT Security, Cyber-Physical Systems, Cloud Security]
 ---
 
-
----
-
 When I embarked on my MSc in Cyber Security Engineering, I didn’t expect to find myself knee-deep in smart meters, Advanced Metering Infrastructure (AMI), and operational technology (OT) security. But here we are, one coursework and countless security assessments later, I developed a framework to secure AMI networks and smart meters from cyber threats. Here’s how it went down.
 
 ## AMI and Smart Meters: A Double-Edged Sword  
@@ -23,7 +20,7 @@ I dissected AMI’s security risks using the **STRIDE** threat modeling framewor
 - **Denial of Service**: Flooding attacks disrupting network operations
 - **Elevation of Privilege**: Weak authentication enabling unauthorized access
 
-👉 **Lesson learned:** AMI networks need **layered security**, from device hardening to network segmentation.
+**Lesson learned:** AMI networks need **layered security**, from device hardening to network segmentation.
 
 ---
 
@@ -37,7 +34,7 @@ One major win from my coursework was designing a **secure AMI network architectu
 
 [AMI Network Security Architecture](/assets/images/CPS/AMI%20Architecture.png)  
 
-👉 **Lesson learned:** A flat network is a hacker’s paradise: **segmentation is king.**
+**Lesson learned:** A flat network is a hacker’s paradise: **segmentation is king.**
 
 ---
 
@@ -49,7 +46,7 @@ alert tcp any any -> $MQTT_BROKER_IP 1883 \
 (msg:"MQTT Excessive Connection Attempts"; flow:to_server,established; \
 threshold:type threshold, track by_src, count 10, seconds 60; sid:1000002; rev:1;)
 ```
-👉 **Lesson learned:** **Detect early, respond faster.** IDS combined with a solid Incident Response Plan (IRP) is a game-changer.
+**Lesson learned:** **Detect early, respond faster.** IDS combined with a solid Incident Response Plan (IRP) is a game-changer.
 
 ---
 
@@ -59,7 +56,7 @@ Modern AMI systems leverage cloud computing for scalability. That means:
 - **SIEM integration** for centralized monitoring
 - **Data anonymization** to protect customer privacy
 
-👉 **Lesson learned:** Security doesn’t stop at the network, **cloud security is crucial**.
+**Lesson learned:** Security doesn’t stop at the network, **cloud security is crucial**.
 
 ---
 
