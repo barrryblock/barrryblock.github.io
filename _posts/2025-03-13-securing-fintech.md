@@ -1,9 +1,7 @@
 ---
 title: "Blueprint for a Secure FinTech: Case Study in Cybersecurity"
-date: "2025-03-13"
+date: 2025-03-13
 categories: [MSc]
----
-
 ---
 
 It's bittersweet, but this is my final blog post reflecting on my MSc journey. This time, I'm diving into my *Enterprise Cyber Security* module, where I got to play cyber superhero for a fictitious FinTech company. Forget capes; my toolkit included **risk analysis, threat modeling, and a whole lot of architectural thinking**.
@@ -152,10 +150,8 @@ This project wasn’t just about passing a module; it was about **applying real-
 
 Here’s why I stand out:
 
-✅ Hands-on experience with **risk assessment, cloud security, and compliance frameworks**.
+- Hands-on experience with **risk assessment, cloud security, and compliance frameworks**.
 
-✅ Strong understanding of **enterprise security architecture and hybrid cloud deployments**.
+- Strong understanding of **enterprise security architecture and hybrid cloud deployments**.
 
-✅ Ability to design and implement **real-world security solutions tailored to FinTech challenges**.
-
----
+- Ability to design and implement **real-world security solutions tailored to FinTech challenges**.

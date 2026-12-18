@@ -4,9 +4,6 @@ date: 2025-02-23
 categories: [MSc]
 ---
 
-
----
-
 ## Introduction
 
 When I enrolled in my master’s program in Cyber Security, I knew digital forensics would be an exciting module. But I never imagined that I’d get the chance to play detective in a simulated criminal case. My task? To analyze digital evidence and determine whether a suspect was guilty of assault. Spoiler alert: Hard drives don’t lie.

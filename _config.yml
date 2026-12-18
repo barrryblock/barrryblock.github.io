@@ -1,4 +1,7 @@
-name: My Portfolio and Blog
+name: John Prasad
+title: Dev → Sec · John Prasad
+description: Cyber Security Researcher & Engineer in Threat Intelligence, Detection Engineering, Cloud Security, and Post-Quantum Cryptography.
+url: "https://barrryblock.github.io"
 markdown: kramdown
 theme: minima
 plugins:
@@ -44,5 +47,3 @@ navigation:
     url: /contact/
   - title: Projects
     url: /projects/
-  - title: Education
-    url: /education/

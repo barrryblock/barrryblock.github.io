@@ -402,3 +402,12 @@ Once you see that, the design goal becomes crystal clear:
 - **Never** store cloneable secrets in plain flash memory, and **wipe** ephemeral keys the instant you're done.
 
 In **Part 2**, I'll explain how ML-KEM-512 actually works, walk through the 4 engineering tricks behind **PQ-LiteKEM**.
+
+<div class="card" style="margin-top: 2rem;">
+  <h3>PQ-LiteKEM Series</h3>
+  <ul style="margin-bottom: 0;">
+    <li><strong>Part 1: Why All the 'Obvious' Solutions Break</strong> (You are here)</li>
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-2/">Part 2: Designing PQ-LiteKEM Around Real Hardware</a></li>
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-3/">Part 3: Maths and Radio</a></li>
+  </ul>
+</div>

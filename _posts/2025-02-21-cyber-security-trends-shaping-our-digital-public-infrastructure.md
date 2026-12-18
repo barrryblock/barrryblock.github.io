@@ -4,8 +4,6 @@ date: 2025-02-21
 categories: [Other, Opinion]
 ---
 
----
-
 > “In the age of digital everything, protecting identities isn’t just a best practice, it’s a matter of survival.”
 
 ---
@@ -131,5 +129,3 @@ Thanks for joining me on this whirlwind look at all things cyber. Stay sharp, up
 [^11]: [Change HealthCare breach](https://techcrunch.com/2025/01/27/how-the-ransomware-attack-at-change-healthcare-went-down-a-timeline/) - A massive infiltration into the US healthcare payment provider led to 100 million individual data breach notices and forced a $22 million ransom payment.
 
 [^12]: [InfoCert Italy Breach](https://www.biometricupdate.com/202501/italian-digital-identity-provider-suffers-data-breach-5-5m-customers-affected) - InfoCert reported a breach impacting 5.5 million customers, exposing phone numbers, email addresses, and other personal data.
-
----

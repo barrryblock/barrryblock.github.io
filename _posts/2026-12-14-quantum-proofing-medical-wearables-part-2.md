@@ -544,3 +544,12 @@ On paper (and in formal verifiers), PQ-LiteKEM looked clean.
 Then we actually flashed it onto a **LilyGo T-Watch S3 (ESP32-S3)** and a **Raspberry Pi 4** over real Bluetooth Low Energy, and immediately ran into a 25-second handshake nightmare, a missing HKDF function in Arduino's wolfSSL build, an 8 kB stack overflow trap, and a USB power meter that refused to show our energy spike.
 
 In **Part 3**, we proceed with the real C++ and Python implementation, the bugs we hit along the way, and energy numbers.
+
+<div class="card" style="margin-top: 2rem;">
+  <h3>PQ-LiteKEM Series</h3>
+  <ul style="margin-bottom: 0;">
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-1/">Part 1: Why All the 'Obvious' Solutions Break</a></li>
+    <li><strong>Part 2: Designing PQ-LiteKEM Around Real Hardware</strong> (You are here)</li>
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-3/">Part 3: Maths and Radio</a></li>
+  </ul>
+</div>

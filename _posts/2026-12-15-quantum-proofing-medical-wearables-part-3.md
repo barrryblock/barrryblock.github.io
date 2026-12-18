@@ -646,3 +646,12 @@ If you want to dig into the full formal proofs, C++/Python source code, or the S
 - **Published Paper (ACM CPSIoTSec '26):** [Provably Secure Practical Lightweight Post-Quantum Key Establishment for IoMT](https://doi.org/10.1145/3847353.3847498)
 
 Thanks for sticking through all three parts! It feels good to be writing on the blog again.
+
+<div class="card" style="margin-top: 2rem;">
+  <h3>PQ-LiteKEM Series</h3>
+  <ul style="margin-bottom: 0;">
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-1/">Part 1: Why All the 'Obvious' Solutions Break</a></li>
+    <li><a href="/security/research/pqc/iomt/quantum-proofing-medical-wearables-part-2/">Part 2: Designing PQ-LiteKEM Around Real Hardware</a></li>
+    <li><strong>Part 3: Maths and Radio</strong> (You are here)</li>
+  </ul>
+</div>
