@@ -13,6 +13,13 @@ plugins:
 
 robots: all
 
+social:
+  name: John Prasad
+  links:
+    - https://github.com/barrryblock
+    - https://linkedin.com/in/johnprasad10
+    - https://orcid.org/0009-0009-3287-3010
+
 permalink: /:categories/:title/
 
 collections:
